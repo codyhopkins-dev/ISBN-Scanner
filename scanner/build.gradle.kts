@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.compose)
 }
 
 android {
@@ -18,10 +19,15 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 
+    buildFeatures {
+        compose = true
+    }
+
 }
 
 dependencies {
     implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.camera.mlkit.vision)
     implementation(libs.androidx.core.ktx)
     implementation(libs.material)
     implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -31,4 +37,6 @@ dependencies {
     implementation(Dependencies.camera_core)
     implementation(Dependencies.camera_camera2)
     implementation(Dependencies.camera_view)
+    implementation(libs.androidx.camera.compose)
+    implementation(libs.barcode.scanning)
 }
