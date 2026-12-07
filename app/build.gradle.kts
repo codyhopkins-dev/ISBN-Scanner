@@ -1,21 +1,17 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
-    id("java-common-conventions")
 }
 
 android {
     namespace = "com.hopkins.isbnscanner"
-    compileSdk {
-        version = release(37)
-    }
 
     defaultConfig {
         applicationId = "com.hopkins.isbnscanner"
-        minSdk = 31
-        targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        minSdk = Configs.minSdk
+        targetSdk = Configs.targetSdk
+        versionCode = Configs.versionCode
+        versionName = Configs.versionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
