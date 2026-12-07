@@ -6,6 +6,10 @@ plugins {
 android {
     namespace = "com.hopkins.isbnscanner"
 
+    compileSdk {
+        version = release(37)
+    }
+
     defaultConfig {
         applicationId = "com.hopkins.isbnscanner"
         minSdk = Configs.minSdk
