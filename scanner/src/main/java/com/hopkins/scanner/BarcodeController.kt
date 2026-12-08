@@ -16,7 +16,7 @@ class BarcodeController(
     private val appContext = context.applicationContext
     val cameraController = LifecycleCameraController(appContext)
     private val options = BarcodeScannerOptions.Builder()
-        .setBarcodeFormats(Barcode.FORMAT_QR_CODE)
+        .setBarcodeFormats(Barcode.FORMAT_EAN_13)
         .build()
     private val barcodeScanner = BarcodeScanning.getClient(options)
 
@@ -24,7 +24,7 @@ class BarcodeController(
 
     init {
         cameraController.setImageAnalysisAnalyzer(
-            ContextCompat.getMainExecutor(context),
+            ContextCompat.getMainExecutor(appContext),
             MlKitAnalyzer(
                 listOf(barcodeScanner),
                 ImageAnalysis.COORDINATE_SYSTEM_VIEW_REFERENCED,

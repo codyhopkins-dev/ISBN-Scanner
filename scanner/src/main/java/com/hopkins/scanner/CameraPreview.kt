@@ -39,6 +39,7 @@ fun CameraPreview(
         }
     }
 
+    // TODO: use Google's recommended approach to display camerax preview https://developer.android.com/media/camera/camerax/compose
     AndroidView(
         modifier = modifier,
         factory = { ctx ->
