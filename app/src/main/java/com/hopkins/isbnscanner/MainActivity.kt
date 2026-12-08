@@ -11,6 +11,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -24,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.hopkins.isbnscanner.ui.theme.ISBNScannerTheme
 import com.hopkins.scanner.CameraPreview
@@ -57,7 +60,8 @@ class MainActivity : ComponentActivity() {
 
                     if (hasCameraPermission) {
                         CameraPreview(
-                            modifier = Modifier.fillMaxSize(),
+                            modifier = Modifier.fillMaxWidth()
+                                .height(200.dp),
                             onValueScanned = {
                                 Toast.makeText(context, "Barcode: ${it.toString()}", Toast.LENGTH_SHORT).show()
                             }

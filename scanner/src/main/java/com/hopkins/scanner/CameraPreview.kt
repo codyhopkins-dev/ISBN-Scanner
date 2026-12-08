@@ -5,6 +5,7 @@ import androidx.camera.mlkit.vision.MlKitAnalyzer
 import androidx.camera.view.LifecycleCameraController
 import androidx.camera.view.PreviewView
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -14,7 +15,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
+import com.google.mlkit.vision.barcode.BarcodeScannerOptions
 import com.google.mlkit.vision.barcode.BarcodeScanning
+import com.google.mlkit.vision.barcode.common.Barcode
 
 @Composable
 fun CameraPreview(
@@ -22,39 +25,26 @@ fun CameraPreview(
     onValueScanned: (String?) -> Unit,
 ) {
     val context = LocalContext.current
-    var lastScannedValue by remember { mutableStateOf<String?>(null) }
-
-    val cameraController = remember {
-        val barcodeScanner = BarcodeScanning.getClient()
-
-        LifecycleCameraController(context).also { controller ->
-            controller.setImageAnalysisAnalyzer(
-                ContextCompat.getMainExecutor(context),
-                MlKitAnalyzer(
-                    listOf(barcodeScanner),
-                    ImageAnalysis.COORDINATE_SYSTEM_VIEW_REFERENCED,
-                    ContextCompat.getMainExecutor(context)
-                ) { result ->
-                    val barcodes = result?.getValue(barcodeScanner)
-                    val firstBarcode = barcodes?.firstOrNull()?.rawValue
-
-                    if (firstBarcode != null && firstBarcode != lastScannedValue) {
-                        lastScannedValue = firstBarcode
-                        onValueScanned(firstBarcode)
-                    }
-                }
-            )
-        }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val barcodeController = remember {
+        BarcodeController(
+            context = context,
+            onBarcodeScanned = onValueScanned
+        )
     }
 
-    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(barcodeController) {
+        onDispose {
+            barcodeController.close()
+        }
+    }
 
     AndroidView(
         modifier = modifier,
         factory = { ctx ->
             PreviewView(ctx).also { previewView ->
-                previewView.controller = cameraController
-                cameraController.bindToLifecycle(lifecycleOwner)
+                previewView.controller = barcodeController.cameraController
+                barcodeController.cameraController.bindToLifecycle(lifecycleOwner)
             }
         }
     )
