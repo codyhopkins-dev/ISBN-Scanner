@@ -7,6 +7,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.hopkins.isbnscanner.ui.home.HomeScreen
+import timber.log.Timber
 
 @Composable
 fun Navigation() {
@@ -19,6 +20,7 @@ fun Navigation() {
             entry<Home> {
                 HomeScreen(
                     onIsbnScanned = {
+                        Timber.i("Navigating to Book Info route")
                         backStack.add(BookInfo(it))
                     }
                 )

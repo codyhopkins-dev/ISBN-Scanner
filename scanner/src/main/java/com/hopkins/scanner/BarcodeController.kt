@@ -54,9 +54,10 @@ class BarcodeController(
             ) { result ->
                 val barcodes = result?.getValue(barcodeScanner)
                 val firstBarcode = barcodes?.firstOrNull()?.rawValue
+
                 if (firstBarcode != null && firstBarcode != lastScannedValue) {
-                    Timber.d("Received new barcode value: ${firstBarcode}")
                     lastScannedValue = firstBarcode
+                    Timber.d("Received new barcode value: ${firstBarcode}")
                     onBarcodeScanned(firstBarcode)
                 }
             }
