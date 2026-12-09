@@ -39,4 +39,5 @@ dependencies {
     implementation(Dependencies.camera_view)
     implementation(libs.androidx.camera.compose)
     implementation(libs.barcode.scanning)
+    implementation(libs.timber)
 }

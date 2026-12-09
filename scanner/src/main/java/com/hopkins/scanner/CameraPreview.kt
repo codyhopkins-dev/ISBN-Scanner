@@ -26,11 +26,8 @@ fun CameraPreview(
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
-    val barcodeController = remember {
-        BarcodeController(
-            context = context,
-            onBarcodeScanned = onValueScanned
-        )
+    val barcodeController = rememberBarcodeController(context) { barcode ->
+        onValueScanned(barcode)
     }
 
     DisposableEffect(barcodeController) {
