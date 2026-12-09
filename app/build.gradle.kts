@@ -61,4 +61,7 @@ dependencies {
 
     implementation(libs.timber)
     implementation(project(":scanner"))
+
+    implementation(libs.androidx.navigation3.ui)
+    implementation(libs.androidx.navigation3.runtime)
 }

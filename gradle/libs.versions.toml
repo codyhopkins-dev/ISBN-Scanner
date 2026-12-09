@@ -18,6 +18,7 @@ kotlinxSerializationJson = "1.11.0"
 ksp = "2.3.5"
 cameraMlkitVision = "1.7.0"
 timber = "5.0.1"
+nav3Core = "1.2.2"
 
 [libraries]
 androidx-camera-compose = { module = "androidx.camera:camera-compose", version.ref = "cameraCompose" }
@@ -44,6 +45,9 @@ hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-com
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 androidx-camera-mlkit-vision = { group = "androidx.camera", name = "camera-mlkit-vision", version.ref = "cameraMlkitVision" }
 timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }
+# Core Navigation 3 libraries
+androidx-navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "nav3Core" }
+androidx-navigation3-ui = { module = "androidx.navigation3:navigation3-ui", version.ref = "nav3Core" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
