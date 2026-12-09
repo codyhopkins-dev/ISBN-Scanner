@@ -28,6 +28,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import com.hopkins.isbnscanner.ui.nav.Navigation
 import com.hopkins.isbnscanner.ui.theme.ISBNScannerTheme
 import com.hopkins.scanner.CameraPreview
 
@@ -37,41 +38,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ISBNScannerTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    val context = LocalContext.current
-                    var hasCameraPermission by remember {
-                        mutableStateOf(
-                            ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA)
-                                    == PackageManager.PERMISSION_GRANTED
-                        )
-                    }
-
-                    val permissionLauncher = rememberLauncherForActivityResult(
-                        contract = ActivityResultContracts.RequestPermission()
-                    ) { granted ->
-                        hasCameraPermission = granted
-                    }
-
-                    LaunchedEffect(Unit) {
-                        if (!hasCameraPermission) {
-                            permissionLauncher.launch(Manifest.permission.CAMERA)
-                        }
-                    }
-
-                    if (hasCameraPermission) {
-                        CameraPreview(
-                            modifier = Modifier.fillMaxWidth()
-                                .height(200.dp),
-                            onValueScanned = {
-                                Toast.makeText(context, "Barcode: ${it.toString()}", Toast.LENGTH_SHORT).show()
-                            }
-                        )
-                    } else {
-                        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Text("Camera permission is required to scan barcodes.")
-                        }
-                    }
-                }
+                Navigation()
             }
         }
     }

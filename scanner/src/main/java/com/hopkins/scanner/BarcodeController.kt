@@ -68,6 +68,5 @@ class BarcodeController(
         cameraController.clearImageAnalysisAnalyzer()
         cameraController.unbind()
         barcodeScanner.close()
-        lastScannedValue = null
     }
 }

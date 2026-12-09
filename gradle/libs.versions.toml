@@ -19,6 +19,9 @@ ksp = "2.3.5"
 cameraMlkitVision = "1.7.0"
 timber = "5.0.1"
 nav3Core = "1.2.2"
+material3AdaptiveNav3 = "1.4.0-alpha03"
+kotlinSerialization = "2.2.21"
+kotlinxSerializationCore = "1.9.0"
 
 [libraries]
 androidx-camera-compose = { module = "androidx.camera:camera-compose", version.ref = "cameraCompose" }
@@ -48,6 +51,8 @@ timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }
 # Core Navigation 3 libraries
 androidx-navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "nav3Core" }
 androidx-navigation3-ui = { module = "androidx.navigation3:navigation3-ui", version.ref = "nav3Core" }
+androidx-material3-adaptive-navigation3 = { group = "androidx.compose.material3.adaptive", name = "adaptive-navigation3", version.ref = "material3AdaptiveNav3" }
+kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinxSerializationCore" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -55,3 +60,4 @@ kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "ko
 android-library = { id = "com.android.library", version.ref = "agp" }
 hilt-plugin = { id = "com.google.dagger.hilt.android", version.ref = "hilt"}
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+jetbrains-kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlinSerialization"}
