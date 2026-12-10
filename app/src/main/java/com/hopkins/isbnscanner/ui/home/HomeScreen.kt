@@ -57,7 +57,7 @@ fun HomeScreen(
             .height(200.dp),
         scannerEnabled = scannerEnabled,
         hasCameraPermission = hasCameraPermission,
-        onValueScanned = { onIsbnScanned(it) }
+        onValueScanned = onIsbnScanned
     )
 }
 
