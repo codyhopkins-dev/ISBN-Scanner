@@ -31,7 +31,9 @@ import androidx.core.content.ContextCompat
 import com.hopkins.isbnscanner.ui.nav.Navigation
 import com.hopkins.isbnscanner.ui.theme.ISBNScannerTheme
 import com.hopkins.scanner.CameraPreview
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

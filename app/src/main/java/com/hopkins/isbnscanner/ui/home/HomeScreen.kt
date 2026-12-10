@@ -23,54 +23,68 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.hopkins.scanner.CameraPreview
 
 @Composable
 fun HomeScreen(
     onIsbnScanned: (String) -> Unit,
     scannerEnabled: Boolean,
+    viewModel: HomeScreenViewModel = hiltViewModel(),
 ) {
-    Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-        val context = LocalContext.current
-        var hasCameraPermission by remember {
-            mutableStateOf(
-                ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA)
-                        == PackageManager.PERMISSION_GRANTED
+    val context = LocalContext.current
+    var hasCameraPermission by remember {
+        mutableStateOf(
+            ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA)
+                    == PackageManager.PERMISSION_GRANTED
+        )
+    }
+
+    val permissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        hasCameraPermission = granted
+    }
+
+    LaunchedEffect(Unit) {
+        if (!hasCameraPermission) {
+            permissionLauncher.launch(Manifest.permission.CAMERA)
+        }
+    }
+
+    Scanner(
+        modifier = Modifier.fillMaxWidth()
+            .height(200.dp),
+        scannerEnabled = scannerEnabled,
+        hasCameraPermission = hasCameraPermission,
+        onValueScanned = { onIsbnScanned(it) }
+    )
+}
+
+@Composable
+private fun Scanner(
+    modifier: Modifier = Modifier,
+    scannerEnabled: Boolean,
+    hasCameraPermission: Boolean,
+    onValueScanned: (String) -> Unit,
+) {
+    if (hasCameraPermission) {
+        // When the user is navigated to the Book Info screen,
+        // the scanner may still be active so immediately dispose scanner
+        // by recomposition if scannerEnabled is false
+        if (scannerEnabled) {
+            CameraPreview(
+                modifier = modifier,
+                onValueScanned = { onValueScanned(it.toString()) },
             )
-        }
-
-        val permissionLauncher = rememberLauncherForActivityResult(
-            contract = ActivityResultContracts.RequestPermission()
-        ) { granted ->
-            hasCameraPermission = granted
-        }
-
-        LaunchedEffect(Unit) {
-            if (!hasCameraPermission) {
-                permissionLauncher.launch(Manifest.permission.CAMERA)
-            }
-        }
-
-        if (hasCameraPermission) {
-            // When the user is navigated to the Book Info screen,
-            // the scanner may still be active so immediately dispose scanner
-            // during recomposition if scannerEnabled is false
-            if (scannerEnabled) {
-                CameraPreview(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(200.dp),
-                    onValueScanned = { onIsbnScanned(it.toString()) },
-                )
-            } else {
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator()
-                }
-            }
         } else {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("Camera permission is required to scan barcodes.")
+                CircularProgressIndicator()
             }
+        }
+    } else {
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Text("Camera permission is required to scan barcodes.")
         }
     }
 }
