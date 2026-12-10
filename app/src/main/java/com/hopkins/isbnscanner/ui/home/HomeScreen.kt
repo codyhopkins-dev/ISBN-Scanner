@@ -52,6 +52,9 @@ fun HomeScreen(
         }
 
         if (hasCameraPermission) {
+            // When the user is navigated to the Book Info screen,
+            // the scanner may still be active so immediately dispose scanner
+            // during recomposition if scannerEnabled is false
             if (scannerEnabled) {
                 CameraPreview(
                     modifier = Modifier
