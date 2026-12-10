@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,6 +28,7 @@ import com.hopkins.scanner.CameraPreview
 @Composable
 fun HomeScreen(
     onIsbnScanned: (String) -> Unit,
+    scannerEnabled: Boolean,
 ) {
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
         val context = LocalContext.current
@@ -50,14 +52,18 @@ fun HomeScreen(
         }
 
         if (hasCameraPermission) {
-            CameraPreview(
-                modifier = Modifier.fillMaxWidth()
-                    .height(200.dp),
-                onValueScanned = {
-                    onIsbnScanned(it.toString())
-                    Toast.makeText(context, "Barcode: ${it.toString()}", Toast.LENGTH_SHORT).show()
+            if (scannerEnabled) {
+                CameraPreview(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(200.dp),
+                    onValueScanned = { onIsbnScanned(it.toString()) },
+                )
+            } else {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator()
                 }
-            )
+            }
         } else {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text("Camera permission is required to scan barcodes.")
