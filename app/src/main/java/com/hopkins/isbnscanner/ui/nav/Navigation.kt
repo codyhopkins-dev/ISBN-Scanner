@@ -57,7 +57,7 @@ fun Navigation() {
             entryProvider = entryProvider {
                 entry<Home> {
                     HomeScreen(
-                        scannerEnabled = backStack.lastOrNull() == Home,
+                        scannerEnabled = currentItem == Home,
                         onIsbnScanned = { isbn ->
                             backStack.add(BookInfo(isbn))
                         }

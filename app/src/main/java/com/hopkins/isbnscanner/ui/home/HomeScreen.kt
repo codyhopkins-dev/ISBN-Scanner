@@ -84,7 +84,7 @@ private fun Scanner(
         if (scannerEnabled) {
             CameraPreview(
                 modifier = modifier,
-                onValueScanned = { onValueScanned(it.toString()) },
+                onValueScanned = onValueScanned,
             )
         } else {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

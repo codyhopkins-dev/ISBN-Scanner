@@ -11,13 +11,14 @@ import androidx.compose.ui.viewinterop.AndroidView
 @Composable
 fun CameraPreview(
     modifier: Modifier = Modifier,
-    onValueScanned: (String?) -> Unit,
+    onValueScanned: (String) -> Unit,
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
-    val barcodeController = rememberBarcodeController(context) { barcode ->
-        onValueScanned(barcode)
-    }
+    val barcodeController = rememberBarcodeController(
+        context = context,
+        onBarcodeScanned = onValueScanned
+    )
 
     DisposableEffect(barcodeController) {
         onDispose {
