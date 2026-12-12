@@ -19,24 +19,16 @@ class HomeScreenViewModel @Inject constructor() : ViewModel() {
     private val _isError = MutableStateFlow(false)
     val isError: StateFlow<Boolean> = _isError.asStateFlow()
 
-    init {
-        viewModelScope.launch {
-            _isbn.collect {
-                if (it.isNotEmpty()) {
-                    _isError.value = !validateIsbn(it)
-                } else {
-                    _isError.value = false
-                }
-                Timber.i("isbn: ${isbn.value}:${isbn.value.length}")
-            }
-        }
-    }
-
     fun clearTextField() {
         _isbn.value = ""
     }
     fun onIsbnChange(value: String) {
         _isbn.value = value
+        if (value.isNotEmpty()) {
+            _isError.value = !validateIsbn(value)
+        } else {
+            _isError.value = false
+        }
     }
 
     fun validateIsbn(isbn: String): Boolean {
