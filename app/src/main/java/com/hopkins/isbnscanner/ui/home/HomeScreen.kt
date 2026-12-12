@@ -46,7 +46,7 @@ fun HomeScreen(
     val context = LocalContext.current
     val localFocusManager = LocalFocusManager.current
     val isbn by viewModel.isbn.collectAsStateWithLifecycle()
-    val isError by viewModel.isError.collectAsStateWithLifecycle()
+    val hasErrors by viewModel.isError.collectAsStateWithLifecycle()
 
     var hasCameraPermission by remember {
         mutableStateOf(
@@ -86,25 +86,16 @@ fun HomeScreen(
                 .background(MaterialTheme.colorScheme.surfaceContainer),
             contentAlignment = Alignment.Center
         ) {
-            OutlinedTextField(
-                modifier = Modifier
-                    .fillMaxWidth()
+            IsbnTextField(
+                modifier = Modifier.fillMaxWidth()
                     .padding(16.dp),
-                value = isbn,
-                onValueChange = viewModel::onIsbnChange,
-                singleLine = true,
-                isError = isError,
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Number,
-                    imeAction = ImeAction.Done
-                ),
-                keyboardActions = KeyboardActions(
-                    onDone = {
-                        if (viewModel.validateIsbn()) onIsbnScanned(isbn)
-                        localFocusManager.clearFocus()
-                    }
-                ),
-                placeholder = { Text("Enter ISBN...") }
+                isbn = isbn,
+                hasErrors = hasErrors,
+                onChange = viewModel::onIsbnChange,
+                onDone = {
+                    if (!hasErrors && isbn.isNotEmpty()) onIsbnScanned(isbn)
+                    localFocusManager.clearFocus()
+                }
             )
         }
     }
