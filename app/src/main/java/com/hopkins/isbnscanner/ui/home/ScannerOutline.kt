@@ -1,4 +1,4 @@
-package com.hopkins.isbnscanner.ui.components
+package com.hopkins.isbnscanner.ui.home
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxWidth
