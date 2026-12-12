@@ -22,9 +22,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.hopkins.isbnscanner.ui.components.ScannerOutline
+import com.hopkins.isbnscanner.ui.theme.ISBNScannerTheme
 import com.hopkins.scanner.CameraPreview
 
 @Composable
@@ -53,21 +56,12 @@ fun HomeScreen(
         }
     }
 
-    Box(
-        modifier = Modifier.fillMaxSize()
-            .background(
-                color = Color.Blue,
-                shape = RectangleShape
-            )
-    ) {
-        Scanner(
-            modifier = Modifier.fillMaxWidth()
-                .height(200.dp),
-            scannerEnabled = scannerEnabled,
-            hasCameraPermission = hasCameraPermission,
-            onValueScanned = onIsbnScanned
-        )
-    }
+    Scanner(
+        modifier = Modifier.fillMaxSize(),
+        scannerEnabled = scannerEnabled,
+        hasCameraPermission = hasCameraPermission,
+        onValueScanned = onIsbnScanned
+    )
 }
 
 @Composable
@@ -82,18 +76,36 @@ private fun Scanner(
         // the scanner may still be active so immediately dispose scanner
         // by recomposition if scannerEnabled is false
         if (scannerEnabled) {
-            CameraPreview(
-                modifier = modifier,
-                onValueScanned = onValueScanned,
-            )
+            Box(modifier = modifier) {
+                CameraPreview(
+                    modifier = Modifier.fillMaxSize(),
+                    onValueScanned = onValueScanned,
+                )
+                ScannerOutline(
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
         } else {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Box(modifier = modifier, contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
             }
         }
     } else {
-        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Box(modifier = modifier, contentAlignment = Alignment.Center) {
             Text("Camera permission is required to scan barcodes.")
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun ScannerPreview() {
+    ISBNScannerTheme {
+        Scanner(
+            modifier = Modifier.fillMaxSize(),
+            scannerEnabled = false,
+            hasCameraPermission = false,
+            onValueScanned = {}
+        )
     }
 }
