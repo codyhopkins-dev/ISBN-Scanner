@@ -2,14 +2,12 @@ package com.hopkins.isbnscanner.ui.home
 
 import android.Manifest
 import android.content.pm.PackageManager
-import android.graphics.drawable.shapes.Shape
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -27,8 +25,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
@@ -125,7 +121,7 @@ private fun Scanner(
     if (hasCameraPermission) {
         // When the user is navigated to the Book Info screen,
         // the scanner may still be active so immediately dispose scanner
-        // by recomposition if scannerEnabled is false
+        // by recomposition when scannerEnabled is false
         if (scannerEnabled) {
             Box(modifier = modifier) {
                 CameraPreview(
