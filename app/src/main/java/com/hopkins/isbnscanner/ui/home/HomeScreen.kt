@@ -2,6 +2,7 @@ package com.hopkins.isbnscanner.ui.home
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.graphics.drawable.shapes.Shape
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -10,9 +11,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,6 +26,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
@@ -67,6 +71,7 @@ fun HomeScreen(
             permissionLauncher.launch(Manifest.permission.CAMERA)
         }
     }
+
     Box(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.TopCenter
@@ -78,24 +83,35 @@ fun HomeScreen(
             onValueScanned = onIsbnScanned
         )
 
-        OutlinedTextField(
-            modifier = Modifier.fillMaxWidth()
-                .padding(16.dp),
-            value = isbn,
-            onValueChange = viewModel::onIsbnChange,
-            singleLine = true,
-            isError = isError,
-            keyboardOptions = KeyboardOptions(
-                keyboardType = KeyboardType.Number,
-                imeAction = ImeAction.Done
-            ),
-            keyboardActions = KeyboardActions(
-                onDone = {
-                    if (viewModel.validateIsbn()) onIsbnScanned(isbn)
-                    localFocusManager.clearFocus()
-                }
-            ),
-        )
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp)
+                .clip(shape = RoundedCornerShape(16.dp))
+                .background(MaterialTheme.colorScheme.surfaceContainer),
+            contentAlignment = Alignment.Center
+        ) {
+            OutlinedTextField(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                value = isbn,
+                onValueChange = viewModel::onIsbnChange,
+                singleLine = true,
+                isError = isError,
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Number,
+                    imeAction = ImeAction.Done
+                ),
+                keyboardActions = KeyboardActions(
+                    onDone = {
+                        if (viewModel.validateIsbn()) onIsbnScanned(isbn)
+                        localFocusManager.clearFocus()
+                    }
+                ),
+                placeholder = { Text("Enter ISBN...") }
+            )
+        }
     }
 }
 
