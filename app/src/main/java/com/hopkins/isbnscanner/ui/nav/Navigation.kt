@@ -16,7 +16,7 @@ import com.hopkins.isbnscanner.ui.home.HomeScreen
 
 @Composable
 fun Navigation() {
-    val backStack = rememberNavBackStack(Home)
+    val backStack = rememberNavBackStack(Scan)
     val currentItem = backStack.lastOrNull()
 
     Scaffold(
@@ -36,8 +36,8 @@ fun Navigation() {
                             selected = currentItem == item.key,
                             onClick = {
                                 backStack.clear()
-                                if (item.key != Home) {
-                                    backStack.add(Home)
+                                if (item.key != Scan) {
+                                    backStack.add(Scan)
                                 }
                                 backStack.add(item.key)
                             },
@@ -55,9 +55,9 @@ fun Navigation() {
                 backStack.removeLastOrNull()
             },
             entryProvider = entryProvider {
-                entry<Home> {
+                entry<Scan> {
                     HomeScreen(
-                        scannerEnabled = currentItem == Home,
+                        scannerEnabled = currentItem == Scan,
                         onIsbnScanned = { isbn ->
                             backStack.add(BookInfo(isbn))
                         }

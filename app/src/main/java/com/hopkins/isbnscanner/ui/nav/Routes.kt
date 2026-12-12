@@ -6,7 +6,7 @@ import com.hopkins.isbnscanner.R
 import kotlinx.serialization.Serializable
 
 @Serializable
-data object Home : NavKey
+data object Scan : NavKey
 
 @Serializable
 data class BookInfo(val isbn: String) : NavKey
@@ -25,9 +25,9 @@ data class BottomItem(
 
 val bottomBarItems = listOf(
     BottomItem(
-        selectedIcon = R.drawable.home_filled,
-        unselectedIcon = R.drawable.home_24dp_666666_fill0_wght400_grad0_opsz24,
-        key = Home,
+        selectedIcon = R.drawable.barcode_filled,
+        unselectedIcon = R.drawable.barcode_gray,
+        key = Scan,
     ),
     BottomItem(
         selectedIcon = R.drawable.book_filled,
