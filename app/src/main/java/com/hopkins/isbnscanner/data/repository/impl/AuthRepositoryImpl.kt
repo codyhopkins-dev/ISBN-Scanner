@@ -6,42 +6,50 @@ import io.github.jan.supabase.auth.Auth
 import io.github.jan.supabase.auth.providers.Google
 import io.github.jan.supabase.auth.providers.builtin.Email
 import io.github.jan.supabase.auth.user.UserInfo
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 class AuthRepositoryImpl @Inject constructor(
     private val auth: Auth
 ) : AuthRepository {
     override suspend fun signIn(email: String, password: String): Result<Unit> {
-        return try {
-            auth.signInWith(Email) {
-                this.email = email
-                this.password = password
+        return withContext(Dispatchers.IO) {
+            try {
+                auth.signInWith(Email) {
+                    this.email = email
+                    this.password = password
+                }
+                Result.Success(Unit)
+            } catch (e: Exception) {
+                Result.Error(e)
             }
-            Result.Success(Unit)
-        } catch (e: Exception) {
-            Result.Error(e)
         }
     }
 
     override suspend fun signUp(email: String, password: String): Result<UserInfo?> {
-        return try {
-            val result = auth.signUpWith(Email) {
-                this.email = email
-                this.password = password
-            }
+        return withContext(Dispatchers.IO) {
+            try {
+                val result = auth.signUpWith(Email) {
+                    this.email = email
+                    this.password = password
+                }
 
-            Result.Success(result)
-        } catch (e: Exception) {
-            Result.Error(e)
+                Result.Success(result)
+            } catch (e: Exception) {
+                Result.Error(e)
+            }
         }
     }
 
     override suspend fun signInWithGoogle(): Result<Unit> {
-        return try {
-            auth.signInWith(Google)
-            Result.Success(Unit)
-        } catch (e: Exception) {
-            Result.Error(e)
+        return withContext(Dispatchers.IO) {
+            try {
+                auth.signInWith(Google)
+                Result.Success(Unit)
+            } catch (e: Exception) {
+                Result.Error(e)
+            }
         }
     }
 }
