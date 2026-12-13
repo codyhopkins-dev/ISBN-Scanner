@@ -1,44 +1,47 @@
 package com.hopkins.isbnscanner.data.repository.impl
 
 import com.hopkins.isbnscanner.data.repository.AuthRepository
+import com.hopkins.isbnscanner.data.repository.Result
 import io.github.jan.supabase.auth.Auth
 import io.github.jan.supabase.auth.providers.Google
 import io.github.jan.supabase.auth.providers.builtin.Email
+import io.github.jan.supabase.auth.user.UserInfo
 import javax.inject.Inject
 
 class AuthRepositoryImpl @Inject constructor(
     private val auth: Auth
 ) : AuthRepository {
-    override suspend fun signIn(email: String, password: String): Boolean {
+    override suspend fun signIn(email: String, password: String): Result<Unit> {
         return try {
             auth.signInWith(Email) {
                 this.email = email
                 this.password = password
             }
-            true
+            Result.Success(Unit)
         } catch (e: Exception) {
-            false
+            Result.Error(e)
         }
     }
 
-    override suspend fun signUp(email: String, password: String): Boolean {
+    override suspend fun signUp(email: String, password: String): Result<UserInfo?> {
         return try {
-            auth.signUpWith(Email) {
+            val result = auth.signUpWith(Email) {
                 this.email = email
                 this.password = password
             }
-            true
+
+            Result.Success(result)
         } catch (e: Exception) {
-            false
+            Result.Error(e)
         }
     }
 
-    override suspend fun signInWithGoogle(): Boolean {
+    override suspend fun signInWithGoogle(): Result<Unit> {
         return try {
             auth.signInWith(Google)
-            true
+            Result.Success(Unit)
         } catch (e: Exception) {
-            false
+            Result.Error(e)
         }
     }
 }

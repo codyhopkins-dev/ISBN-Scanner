@@ -1,7 +1,9 @@
 package com.hopkins.isbnscanner.data.repository
 
+import io.github.jan.supabase.auth.user.UserInfo
+
 interface AuthRepository {
-    suspend fun signIn(email: String, password: String): Boolean
-    suspend fun signUp(email: String, password: String): Boolean
-    suspend fun signInWithGoogle(): Boolean
+    suspend fun signIn(email: String, password: String): Result<Unit>
+    suspend fun signUp(email: String, password: String): Result<UserInfo?>
+    suspend fun signInWithGoogle(): Result<Unit>
 }
