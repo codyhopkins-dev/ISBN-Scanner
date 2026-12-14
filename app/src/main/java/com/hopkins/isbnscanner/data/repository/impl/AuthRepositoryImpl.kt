@@ -34,8 +34,18 @@ class AuthRepositoryImpl @Inject constructor(
                     this.email = email
                     this.password = password
                 }
-
                 Result.Success(result)
+            } catch (e: Exception) {
+                Result.Error(e)
+            }
+        }
+    }
+
+    override suspend fun signOut(): Result<Unit> {
+        return withContext(Dispatchers.IO) {
+            try {
+                auth.signOut()
+                Result.Success(Unit)
             } catch (e: Exception) {
                 Result.Error(e)
             }
