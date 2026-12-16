@@ -49,7 +49,8 @@ fun AccountScreen(
                 onSignInClick = viewModel::signIn,
                 onSignUpClick = onSignUpClick,
                 onForgotPasswordClick = onForgotPasswordClick,
-                loading = signInResult == SignInResult.Loading
+                loading = signInResult == SignInResult.Loading,
+                errorMessage = if (signInResult is SignInResult.Error) signInResult.reason else ""
             )
         }
     }

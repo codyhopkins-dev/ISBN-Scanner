@@ -13,5 +13,5 @@ interface SignInResult {
     data object Idle : SignInResult
     data object Loading : SignInResult
     data object Success : SignInResult
-    data class Error(val e: Exception) : SignInResult
+    data class Error(val reason: String) : SignInResult
 }

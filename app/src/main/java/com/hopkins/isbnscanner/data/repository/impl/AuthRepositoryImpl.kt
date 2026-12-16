@@ -4,9 +4,13 @@ import com.hopkins.isbnscanner.data.repository.AuthRepository
 import com.hopkins.isbnscanner.data.repository.Result
 import com.hopkins.isbnscanner.data.repository.SignInResult
 import io.github.jan.supabase.auth.Auth
+import io.github.jan.supabase.auth.exception.AuthRestException
 import io.github.jan.supabase.auth.providers.Google
 import io.github.jan.supabase.auth.providers.builtin.Email
 import io.github.jan.supabase.auth.user.UserInfo
+import io.github.jan.supabase.exceptions.HttpRequestException
+import io.github.jan.supabase.exceptions.RestException
+import io.ktor.client.plugins.HttpRequestTimeoutException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import timber.log.Timber
@@ -23,8 +27,15 @@ class AuthRepositoryImpl @Inject constructor(
                     this.password = password
                 }
                 SignInResult.Success
-            } catch (e: Exception) {
-                SignInResult.Error(e)
+            } catch (e: AuthRestException) {
+                SignInResult.Error(e.errorDescription)
+            } catch (e: RestException) {
+                SignInResult.Error("Sign in failed")
+            }  catch (e: HttpRequestTimeoutException) {
+                SignInResult.Error("The request timed out. Please try again.")
+            }
+            catch (e: HttpRequestException) {
+                SignInResult.Error("Unable to connect. Check your internet connection.")
             }
         }
     }
