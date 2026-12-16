@@ -68,7 +68,10 @@ fun Navigation() {
                     Text("isbn: ${key.isbn}")
                 }
                 entry<Account> {
-                    AccountScreen()
+                    AccountScreen(
+                        onForgotPasswordClick = {},
+                        onSignUpClick = {}
+                    )
                 }
                 entry<Library> {
                     Text("Library")
