@@ -4,6 +4,7 @@ import androidx.annotation.DrawableRes
 import androidx.navigation3.runtime.NavKey
 import com.hopkins.isbnscanner.R
 import kotlinx.serialization.Serializable
+import okhttp3.internal.immutableListOf
 
 @Serializable
 data object Scan : NavKey
@@ -23,7 +24,7 @@ data class BottomItem(
     val key: NavKey,
 )
 
-val bottomBarItems = listOf(
+val bottomBarItems = immutableListOf(
     BottomItem(
         selectedIcon = R.drawable.barcode_filled,
         unselectedIcon = R.drawable.barcode_gray,
