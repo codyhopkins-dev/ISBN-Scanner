@@ -13,7 +13,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.hopkins.isbnscanner.ui.account.AccountScreen
-import com.hopkins.isbnscanner.ui.home.HomeScreen
+import com.hopkins.isbnscanner.ui.scan.HomeScreen
 
 @Composable
 fun Navigation() {
