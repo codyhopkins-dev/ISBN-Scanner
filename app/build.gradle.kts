@@ -11,7 +11,9 @@ android {
     namespace = "com.hopkins.isbnscanner"
 
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 1
+        }
     }
 
     defaultConfig {
@@ -48,6 +50,7 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
+    implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     testImplementation(libs.junit)
@@ -79,5 +82,8 @@ dependencies {
     implementation(libs.auth.kt)
     implementation(libs.realtime.kt)
     implementation(libs.ktor.client.okhttp)
+
+    // coil
+    implementation(libs.coil.compose)
 
 }

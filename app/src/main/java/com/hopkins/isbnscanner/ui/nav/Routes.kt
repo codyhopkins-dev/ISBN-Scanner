@@ -3,8 +3,8 @@ package com.hopkins.isbnscanner.ui.nav
 import androidx.annotation.DrawableRes
 import androidx.navigation3.runtime.NavKey
 import com.hopkins.isbnscanner.R
+import kotlinx.collections.immutable.immutableListOf
 import kotlinx.serialization.Serializable
-import okhttp3.internal.immutableListOf
 
 @Serializable
 data object Scan : NavKey
