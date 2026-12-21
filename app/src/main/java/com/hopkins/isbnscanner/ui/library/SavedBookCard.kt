@@ -2,7 +2,6 @@ package com.hopkins.isbnscanner.ui.library
 
 import android.content.res.Configuration
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -14,27 +13,22 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ButtonShapes
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.IconButtonShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.graphics.painter.BrushPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import coil3.compose.AsyncImage
 import com.hopkins.isbnscanner.R
 import com.hopkins.isbnscanner.ui.theme.ISBNScannerTheme
+import timber.log.Timber
 
 @Composable
 fun SavedBookCard(
@@ -42,6 +36,8 @@ fun SavedBookCard(
     isbn: String,
     bookImageUrl: String,
     bookTitle: String,
+    onCheckSellPriceClick: () -> Unit,
+    onDeleteClick: () -> Unit,
 ) {
     Card(
         modifier = modifier,
@@ -53,25 +49,28 @@ fun SavedBookCard(
         Row(
             modifier = modifier
                 .fillMaxSize()
-                .padding(2.dp),
+                .padding(8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             AsyncImage(
                 modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight(),
+                    .width(80.dp)
+                    .fillMaxHeight()
+                    .clip(RoundedCornerShape(8.dp)),
                 model = bookImageUrl,
                 contentDescription = "Book cover",
                 placeholder = painterResource(R.drawable.book_ribbon),
                 fallback = painterResource(R.drawable.book_ribbon),
                 error = painterResource(R.drawable.book_ribbon),
-                contentScale = ContentScale.Crop
+                contentScale = ContentScale.Crop,
+                onError = {
+                    Timber.i("Error loading image: ${it.result.throwable}")
+                }
             )
 
             Column(
                 modifier = Modifier
-                    .weight(2f)
                     .fillMaxSize()
             ) {
                 Text(
@@ -82,7 +81,7 @@ fun SavedBookCard(
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = isbn,
+                    text = "ISBN $isbn",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -103,6 +102,7 @@ fun SavedBookCard(
                     ) {
                         Text("Check sell price")
                     }
+                    Spacer(modifier = Modifier.size(16.dp))
                     IconButton(
                         onClick = {},
                         colors = IconButtonDefaults.iconButtonColors(
@@ -132,6 +132,8 @@ fun BookCardPreview() {
             isbn = "9780590353403",
             bookImageUrl = "bookUrl.com",
             bookTitle = "Harry Potter",
+            onDeleteClick = {},
+            onCheckSellPriceClick = {}
         )
     }
 }
@@ -147,10 +149,12 @@ fun BookCardDarkPreview() {
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp)
-                .height(150.dp),
+                .height(170.dp),
             isbn = "9780590353403",
             bookImageUrl = "bookUrl.com",
-            bookTitle = "Harry Potter"
+            bookTitle = "Harry Potterdwadk damkwd adaw",
+            onDeleteClick = {},
+            onCheckSellPriceClick = {}
         )
     }
 }

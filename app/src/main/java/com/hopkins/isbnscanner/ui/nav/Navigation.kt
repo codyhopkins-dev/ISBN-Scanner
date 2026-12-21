@@ -1,5 +1,7 @@
 package com.hopkins.isbnscanner.ui.nav
 
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -9,10 +11,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.hopkins.isbnscanner.ui.account.AccountScreen
+import com.hopkins.isbnscanner.ui.library.SavedBookCard
 import com.hopkins.isbnscanner.ui.scan.HomeScreen
 
 @Composable
@@ -75,6 +79,16 @@ fun Navigation() {
                 }
                 entry<Library> {
                     Text("Library")
+                    SavedBookCard(
+                        modifier = Modifier.fillMaxWidth()
+                            .padding(16.dp)
+                            .height(170.dp),
+                        isbn = "3024283424",
+                        bookImageUrl = "https://covers.openlibrary.org/b/isbn/9780590353403-L.jpg",
+                        bookTitle = "Harry Potterdwadk damkwd adaw wn dadnawld nalwdn ajwd ajdnadj",
+                        onCheckSellPriceClick = {},
+                        onDeleteClick = {},
+                    )
                 }
             }
         )
