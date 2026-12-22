@@ -12,14 +12,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.hopkins.isbnscanner.ui.account.AccountScreen
 import com.hopkins.isbnscanner.ui.bookinfo.BookInfoScreen
 import com.hopkins.isbnscanner.ui.library.SavedBookCard
 import com.hopkins.isbnscanner.ui.scan.HomeScreen
-
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 @Composable
 fun Navigation() {
     val backStack = rememberNavBackStack(Scan)
@@ -60,6 +62,10 @@ fun Navigation() {
             onBack = {
                 backStack.removeLastOrNull()
             },
+            entryDecorators = listOf(
+                rememberSaveableStateHolderNavEntryDecorator(),
+                rememberViewModelStoreNavEntryDecorator()
+            ),
             entryProvider = entryProvider {
                 entry<Scan> {
                     HomeScreen(

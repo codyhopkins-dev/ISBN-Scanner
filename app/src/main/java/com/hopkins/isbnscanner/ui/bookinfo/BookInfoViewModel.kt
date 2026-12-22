@@ -38,4 +38,9 @@ class BookInfoViewModel @AssistedInject constructor(
             Timber.i("${_uiState.value}")
         }
     }
+
+    override fun onCleared() {
+        super.onCleared()
+        Timber.i("Viewmodel cleared: $isbn")
+    }
 }

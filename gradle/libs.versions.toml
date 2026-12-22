@@ -30,6 +30,7 @@ kotlinSerialization = "2.4.0"
 kotlinxSerializationCore = "1.13.0"
 ktor = "3.6.2"
 constraintlayout = "2.2.2"
+lifecycleViewModelNav3 = "2.11.1"
 
 [libraries]
 androidx-camera-compose = { module = "androidx.camera:camera-compose", version.ref = "cameraCompose" }
@@ -73,6 +74,7 @@ kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serializa
 ktor-client-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor" }
 androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
 coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coilCompose" }
+androidx-lifecycle-viewmodel-navigation3 = { module = "androidx.lifecycle:lifecycle-viewmodel-navigation3", version.ref = "lifecycleViewModelNav3" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
