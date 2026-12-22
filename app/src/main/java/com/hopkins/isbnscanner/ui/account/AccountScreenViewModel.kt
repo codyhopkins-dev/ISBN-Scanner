@@ -47,17 +47,18 @@ class AccountScreenViewModel @Inject constructor(
                 }
             }
         }
-
-        viewModelScope.launch {
-            delay(1000)
-            authRepository.signOut()
-        }
     }
 
     fun signIn() {
         viewModelScope.launch {
             _signInResult.value = SignInResult.Loading
             _signInResult.value = authRepository.signIn(_email.value, password.value)
+        }
+    }
+
+    fun logOut() {
+        viewModelScope.launch {
+            authRepository.signOut()
         }
     }
 }

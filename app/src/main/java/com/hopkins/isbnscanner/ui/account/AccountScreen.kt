@@ -3,6 +3,7 @@ package com.hopkins.isbnscanner.ui.account
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,6 +29,11 @@ fun AccountScreen(
     when (authSession) {
         is SessionStatus.Authenticated -> {
             Text("Authenticated")
+            Button(
+                onClick = viewModel::logOut
+            ) {
+                Text("Log out")
+            }
         }
         is SessionStatus.Initializing -> {
             Box(
