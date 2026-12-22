@@ -16,6 +16,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.hopkins.isbnscanner.ui.account.AccountScreen
+import com.hopkins.isbnscanner.ui.bookinfo.BookInfoScreen
 import com.hopkins.isbnscanner.ui.library.SavedBookCard
 import com.hopkins.isbnscanner.ui.scan.HomeScreen
 
@@ -69,7 +70,7 @@ fun Navigation() {
                     )
                 }
                 entry<BookInfo> { key ->
-                    Text("isbn: ${key.isbn}")
+                    BookInfoScreen(key.isbn)
                 }
                 entry<Account> {
                     AccountScreen(

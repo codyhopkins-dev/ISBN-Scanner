@@ -3,7 +3,6 @@ package com.hopkins.isbnscanner.ui.account
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.hopkins.isbnscanner.data.repository.AuthRepository
-import com.hopkins.isbnscanner.data.repository.Result
 import com.hopkins.isbnscanner.data.repository.SignInResult
 import com.hopkins.isbnscanner.data.service.AuthSessionService
 import dagger.hilt.android.lifecycle.HiltViewModel
