@@ -3,7 +3,7 @@ package com.hopkins.isbnscanner.ui.nav
 import androidx.annotation.DrawableRes
 import androidx.navigation3.runtime.NavKey
 import com.hopkins.isbnscanner.R
-import kotlinx.collections.immutable.immutableListOf
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -24,7 +24,7 @@ data class BottomItem(
     val key: NavKey,
 )
 
-val bottomBarItems = immutableListOf(
+val bottomBarItems = persistentListOf(
     BottomItem(
         selectedIcon = R.drawable.barcode_filled,
         unselectedIcon = R.drawable.barcode_gray,
@@ -39,5 +39,5 @@ val bottomBarItems = immutableListOf(
         selectedIcon = R.drawable.account_filled,
         unselectedIcon = R.drawable.account_gray,
         key = Account,
-    ),
+    )
 )

@@ -18,9 +18,7 @@ fun BookInfoScreen(
         }
     ),
 ) {
-    val uiState = viewModel.uiState.collectAsStateWithLifecycle().value
-
-    when(uiState) {
+    when(val uiState = viewModel.uiState.collectAsStateWithLifecycle().value) {
         is BookInfoUiState.Loading -> {
 
         }

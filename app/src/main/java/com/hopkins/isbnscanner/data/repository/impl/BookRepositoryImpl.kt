@@ -33,8 +33,8 @@ class BookRepositoryFake : BookRepository {
         return BookInfoUiState.Success(
             BookInfo(
                 title = "Harry Potter",
-                isbn13 = "1234567891234",
-                isbn10 = "1234567891",
+                isbn13 = isbn,
+                isbn10 = isbn,
                 authors = listOf("Me", "You"),
                 price = null
             )
