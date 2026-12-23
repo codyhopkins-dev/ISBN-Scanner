@@ -50,14 +50,13 @@ fun BookCard(
     ) {
         Row(
             modifier = Modifier
-                .wrapContentHeight()
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             AsyncImage(
                 modifier = Modifier
-                    .width(80.dp)
+                    .weight(0.25f)
                     .aspectRatio(2f / 3f)
                     .clip(RoundedCornerShape(8.dp)),
                 model = bookImageUrl,
@@ -72,6 +71,7 @@ fun BookCard(
             )
 
             Column(
+                modifier = Modifier.weight(0.75f),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Text(
