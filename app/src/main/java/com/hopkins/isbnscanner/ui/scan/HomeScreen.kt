@@ -67,7 +67,6 @@ fun HomeScreen(
         contentAlignment = Alignment.TopCenter
     ) {
         Scanner(
-            modifier = Modifier.fillMaxSize(),
             scannerEnabled = scannerEnabled,
             hasCameraPermission = hasCameraPermission,
             onValueScanned = onIsbnScanned

@@ -7,7 +7,8 @@ data class BookInfo(
     val isbn13: String? = null,
     val isbn10: String? = null,
     val authors: List<String>? = null,
-    val price: Float? = null,
+    val price: String? = null,
+    val bookImageUrl: String? = null,
 )
 
 fun OpenLibraryBook.toBookInfo(): BookInfo {
@@ -16,5 +17,6 @@ fun OpenLibraryBook.toBookInfo(): BookInfo {
         isbn13 = this.identifiers?.isbn13?.firstOrNull(),
         isbn10 = this.identifiers?.isbn10?.firstOrNull(),
         authors = this.authors.map { it.name },
+        bookImageUrl = this.cover?.large
     )
 }

@@ -1,12 +1,13 @@
 package com.hopkins.isbnscanner.ui.bookinfo
 
-import androidx.activity.compose.BackHandler
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.hopkins.isbnscanner.ui.components.BookCard
 
 @Composable
 fun BookInfoScreen(
@@ -26,7 +27,21 @@ fun BookInfoScreen(
 
         }
         is BookInfoUiState.Success -> {
-            Text(uiState.book.title)
+            val book = uiState.book
+            BookCard(
+                modifier = Modifier.fillMaxWidth()
+                    .padding(16.dp),
+                isbn13 = book.isbn13 ?: "",
+                isbn10 = book.isbn10 ?: "",
+                bookImageUrl = book.bookImageUrl ?: "",
+                bookTitle = book.title,
+                isBookOffer = true,
+                isInLibrary = false,
+                price = book.price,
+                onCheckSellPriceClick = {},
+                onDeleteClick = {},
+                onAddToLibraryClick = {}
+            )
         }
     }
 }
