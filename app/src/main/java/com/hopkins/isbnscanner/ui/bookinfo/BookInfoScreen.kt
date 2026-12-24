@@ -19,7 +19,10 @@ fun BookInfoScreen(
         }
     ),
 ) {
-    when(val uiState = viewModel.uiState.collectAsStateWithLifecycle().value) {
+    val uiState = viewModel.uiState.collectAsStateWithLifecycle().value
+    val price = viewModel.price.collectAsStateWithLifecycle().value
+
+    when(uiState) {
         is BookInfoUiState.Loading -> {
 
         }
@@ -28,6 +31,11 @@ fun BookInfoScreen(
         }
         is BookInfoUiState.Success -> {
             val book = uiState.book
+            val price = when (price) {
+                is EbayUiState.Success -> "$${price.price}"
+                is EbayUiState.Error -> "Not available"
+                is EbayUiState.Loading -> "Fetching price..."
+            }
             BookCard(
                 modifier = Modifier.fillMaxWidth()
                     .padding(16.dp),
@@ -37,7 +45,7 @@ fun BookInfoScreen(
                 bookTitle = book.title,
                 isBookOffer = true,
                 isInLibrary = false,
-                price = book.price,
+                price = price,
                 onCheckSellPriceClick = {},
                 onDeleteClick = {},
                 onAddToLibraryClick = {}

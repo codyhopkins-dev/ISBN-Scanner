@@ -29,13 +29,13 @@ data class EbaySoldItem(
     val price: Double,
 
     @SerialName("units_sold")
-    val unitsSold: Int,
+    val unitsSold: Int? = null,
 
     @SerialName("total_sales")
-    val totalSales: Double,
+    val totalSales: Double? = null,
 
-    val format: String,
-    val bids: Int,
+    val format: String? = null,
+    val bids: Int? = null,
 
     @SerialName("ended_at")
     val endedAt: String? = null,

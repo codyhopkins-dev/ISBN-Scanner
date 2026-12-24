@@ -7,3 +7,9 @@ sealed interface BookInfoUiState {
     data class Success(val book: BookInfo) : BookInfoUiState
     data class Error(val e: Throwable) : BookInfoUiState
 }
+
+sealed interface EbayUiState {
+    object Loading : EbayUiState
+    data class Success(val price: String?) : EbayUiState
+    data class Error(val e: Throwable) : EbayUiState
+}

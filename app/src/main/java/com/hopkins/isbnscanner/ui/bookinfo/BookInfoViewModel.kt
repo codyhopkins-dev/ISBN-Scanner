@@ -28,6 +28,9 @@ class BookInfoViewModel @AssistedInject constructor(
     private val _uiState = MutableStateFlow<BookInfoUiState>(BookInfoUiState.Loading)
     val uiState: StateFlow<BookInfoUiState> = _uiState.asStateFlow()
 
+    private val _price = MutableStateFlow<EbayUiState>(EbayUiState.Loading)
+    val price: StateFlow<EbayUiState> = _price.asStateFlow()
+
     init {
         getBookInfo()
     }
@@ -36,6 +39,11 @@ class BookInfoViewModel @AssistedInject constructor(
         viewModelScope.launch {
             _uiState.value = bookRepository.getBookInfoByIsbn(isbn)
             Timber.i("${_uiState.value}")
+        }
+
+        viewModelScope.launch {
+            _price.value = bookRepository.getPriceOfByIsbn(isbn)
+            Timber.i("Price for book: ${_price.value}")
         }
     }
 

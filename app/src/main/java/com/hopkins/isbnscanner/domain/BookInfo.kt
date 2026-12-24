@@ -7,7 +7,6 @@ data class BookInfo(
     val isbn13: String? = null,
     val isbn10: String? = null,
     val authors: List<String>? = null,
-    val price: String? = null,
     val bookImageUrl: String? = null,
 )
 
