@@ -44,7 +44,7 @@ class BookDatabaseTest {
             title = "Harry Potter",
             bookImageUrl = "https://google.com"
         )
-        val author = listOf(AuthorEntity(name = "Cody"), AuthorEntity(name = "Someone else"))
+        val author = listOf(AuthorEntity(authorId = 1, name = "Cody"), AuthorEntity(authorId = 2, name = "Someone else"))
 
         // When the user adds the book to their library
         bookDao.insertBookWithAuthors(book, author)
@@ -54,7 +54,7 @@ class BookDatabaseTest {
         assertEquals(1, books.size)
         val returnedBook = books.first()
         assertEquals(book, returnedBook.book)
-        assertEquals("Cody", returnedBook.authors.first().name)
-        assertEquals("Someone else", returnedBook.authors[1].name)
+        assertEquals(author.first(), returnedBook.authors.first())
+        assertEquals(author[1], returnedBook.authors[1])
     }
 }
