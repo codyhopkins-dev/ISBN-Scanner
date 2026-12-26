@@ -22,6 +22,7 @@ kotlinxSerializationJson = "1.13.0"
 ksp = "2.3.7"
 cameraMlkitVision = "1.7.0"
 retrofit = "3.0.0"
+room3Runtime = "3.0.3"
 secretsGradlePlugin = "2.0.1"
 timber = "5.0.1"
 nav3Core = "1.2.2"
@@ -31,10 +32,13 @@ kotlinxSerializationCore = "1.13.0"
 ktor = "3.6.2"
 constraintlayout = "2.2.2"
 lifecycleViewModelNav3 = "2.11.1"
+sqliteBundled = "2.7.1"
 
 [libraries]
 androidx-camera-compose = { module = "androidx.camera:camera-compose", version.ref = "cameraCompose" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-room3-compiler = { module = "androidx.room3:room3-compiler", version.ref = "room3Runtime" }
+androidx-room3-runtime = { module = "androidx.room3:room3-runtime", version.ref = "room3Runtime" }
 auth-kt = { module = "io.github.jan-tennert.supabase:auth-kt" }
 barcode-scanning = { module = "com.google.mlkit:barcode-scanning", version.ref = "barcodeScanning" }
 bom = { module = "io.github.jan-tennert.supabase:bom", version.ref = "bom" }
@@ -75,6 +79,7 @@ ktor-client-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "kto
 androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
 coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coilCompose" }
 androidx-lifecycle-viewmodel-navigation3 = { module = "androidx.lifecycle:lifecycle-viewmodel-navigation3", version.ref = "lifecycleViewModelNav3" }
+androidx-sqlite-bundled = { group = "androidx.sqlite", name = "sqlite-bundled", version.ref = "sqliteBundled" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
