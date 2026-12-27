@@ -37,7 +37,7 @@ class BookDatabaseTest {
     }
 
     @Test
-    fun `Insert book alongside a list of authors`() = runTest {
+    fun `Insert and delete book alongside a list of authors`() = runTest {
         // Given user scans and receives info from a book
         val book = BookEntity(
             bookIsbn = "1234567891234",
@@ -56,5 +56,10 @@ class BookDatabaseTest {
         assertEquals(book, returnedBook.book)
         assertEquals(author.first(), returnedBook.authors.first())
         assertEquals(author[1], returnedBook.authors[1])
+
+        // "remove" book from user's library
+        bookDao.deleteBookWithAuthors(book)
+        // Verify that the book was deleted from the database
+        assertEquals(0, bookDao.getBooksWithAuthors().first().size)
     }
 }

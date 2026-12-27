@@ -1,6 +1,7 @@
 package com.hopkins.isbnscanner.data.room.dao
 
 import androidx.room3.Dao
+import androidx.room3.Delete
 import androidx.room3.Insert
 import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
@@ -24,6 +25,18 @@ interface BookDao {
 
     @Query("SELECT author_id FROM author WHERE name = :name")
     suspend fun getAuthorIdByName(name: String): Int
+
+    @Query("DELETE FROM book_author WHERE book_isbn = :bookIsbn")
+    suspend fun deleteBookAuthors(bookIsbn: String)
+
+    @Delete
+    suspend fun deleteBook(book: BookEntity)
+
+    @Transaction
+    suspend fun deleteBookWithAuthors(book: BookEntity) {
+        deleteBook(book)
+        deleteBookAuthors(book.bookIsbn)
+    }
 
     @Transaction
     suspend fun insertBookWithAuthors(
