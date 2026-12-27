@@ -54,7 +54,8 @@ class BookInfoViewModel @AssistedInject constructor(
         }
 
         viewModelScope.launch {
-         //   _price.value = bookRepository.getPriceOfByIsbn(isbn)
+         // _price.value = bookRepository.getPriceOfByIsbn(isbn)
+            _price.value = EbayUiState.Success("5.55")
             Timber.i("Price for book: ${_price.value}")
         }
 
@@ -72,11 +73,9 @@ class BookInfoViewModel @AssistedInject constructor(
         val currentBookInLibrary = bookInLibrary.value
 
         viewModelScope.launch {
-            if (currentBookInLibrary == null) {
-                bookRepository.saveBookToLibrary(bookState.book)
-            } else {
+            currentBookInLibrary?.let {
                 bookRepository.removeBookFromLibrary(currentBookInLibrary)
-            }
+            } ?: bookRepository.saveBookToLibrary(bookState.book)
         }
     }
 }
