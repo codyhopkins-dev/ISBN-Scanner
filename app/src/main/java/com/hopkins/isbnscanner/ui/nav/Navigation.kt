@@ -21,6 +21,7 @@ import com.hopkins.isbnscanner.ui.bookinfo.BookInfoScreen
 import com.hopkins.isbnscanner.ui.components.BookCard
 import com.hopkins.isbnscanner.ui.scan.HomeScreen
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import com.hopkins.isbnscanner.ui.library.LibraryScreen
 
 @Composable
 fun Navigation() {
@@ -85,6 +86,7 @@ fun Navigation() {
                     )
                 }
                 entry<Library> {
+                    LibraryScreen()
                     Text("Library")
                     Column {
                         BookCard(
