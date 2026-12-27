@@ -1,5 +1,6 @@
 package com.hopkins.isbnscanner.domain
 
+import com.hopkins.isbnscanner.data.room.entity.BookWithAuthors
 import com.hopkins.isbnscanner.network.OpenLibraryBook
 
 data class BookInfo(
@@ -17,5 +18,17 @@ fun OpenLibraryBook.toBookInfo(): BookInfo {
         isbn10 = this.identifiers?.isbn10?.firstOrNull(),
         authors = this.authors.map { it.name },
         bookImageUrl = this.cover?.large
+    )
+}
+
+fun BookWithAuthors.toBookInfo(): BookInfo {
+    // should probably store the isbn10 or just remove
+    // the property from BookInfo and convert isb10 to isbn13 if needed
+    return BookInfo(
+        title = this.book.title,
+        isbn13 = this.book.bookIsbn,
+        isbn10 = null,
+        authors = this.authors.map { it.name },
+        bookImageUrl = this.book.bookImageUrl
     )
 }
