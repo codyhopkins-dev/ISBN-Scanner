@@ -28,6 +28,8 @@ interface BookDao {
 
     @Query("DELETE FROM book_author WHERE book_isbn = :bookIsbn")
     suspend fun deleteBookAuthors(bookIsbn: String)
+    @Query("SELECT * FROM book WHERE book_isbn = :bookIsbn")
+    fun getBookByIsbn(bookIsbn: String): Flow<BookEntity?>
 
     @Delete
     suspend fun deleteBook(book: BookEntity)

@@ -21,6 +21,7 @@ fun BookInfoScreen(
 ) {
     val uiState = viewModel.uiState.collectAsStateWithLifecycle().value
     val price = viewModel.price.collectAsStateWithLifecycle().value
+    val bookInLibrary = viewModel.bookInLibrary.collectAsStateWithLifecycle().value
 
     when(uiState) {
         is BookInfoUiState.Loading -> {
@@ -44,11 +45,11 @@ fun BookInfoScreen(
                 bookImageUrl = book.bookImageUrl ?: "",
                 bookTitle = book.title,
                 isBookOffer = true,
-                isInLibrary = false,
+                isInLibrary = bookInLibrary != null,
                 price = price,
                 onCheckSellPriceClick = {},
                 onDeleteClick = {},
-                onAddToLibraryClick = {}
+                onAddToLibraryClick = viewModel::saveOrRemoveBookInLibrary,
             )
         }
     }

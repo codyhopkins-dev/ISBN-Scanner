@@ -78,9 +78,22 @@ class BookRepositoryImpl @Inject constructor(
             }
         }
     }
+
+    override suspend fun removeBookFromLibrary(book: BookEntity) {
+        withContext(Dispatchers.IO) {
+            try {
+                bookDao.deleteBookWithAuthors(book)
+            } catch (e: Exception) {
+                Timber.e("Error removing book from library: ${e.message}")
+            }
+        }
+    }
+
+    override fun getBookByIsbn(isbn: String): Flow<BookEntity?> = bookDao.getBookByIsbn(isbn)
 }
 
-class BookRepositoryFake(override val getBooksFromLibrary: Flow<List<BookInfo>>) : BookRepository {
+class BookRepositoryFake(override val getBooksFromLibrary: Flow<List<BookInfo>>,
+) : BookRepository {
     override suspend fun getBookInfoByIsbn(isbn: String): BookInfoUiState {
         return BookInfoUiState.Success(
             BookInfo(
@@ -98,6 +111,14 @@ class BookRepositoryFake(override val getBooksFromLibrary: Flow<List<BookInfo>>)
 
     override suspend fun saveBookToLibrary(book: BookInfo) {
 
+    }
+
+    override suspend fun removeBookFromLibrary(book: BookEntity) {
+        TODO("Not yet implemented")
+    }
+
+    override fun getBookByIsbn(isbn: String): Flow<BookEntity?> {
+        TODO("Not yet implemented")
     }
 
 }
