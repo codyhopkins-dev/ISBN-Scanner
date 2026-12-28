@@ -1,11 +1,22 @@
 package com.hopkins.isbnscanner.ui.library
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -20,10 +31,13 @@ fun LibraryScreen(
     onCheckSellPrice: (String) -> Unit
 ) {
     val savedBooks = viewModel.savedBooks.collectAsStateWithLifecycle().value
+    val searchTerm = viewModel.searchTerm.collectAsStateWithLifecycle().value
 
     LibraryScreen(
         savedBooks = savedBooks,
         onCheckSellPrice = onCheckSellPrice,
+        searchTerm = searchTerm,
+        onSearchTermChange = viewModel::onSearchTermChange,
         onDeleteBook = viewModel::deleteBookFromLibrary
     )
 }
@@ -33,8 +47,47 @@ private fun LibraryScreen(
     savedBooks: List<BookInfo>,
     onCheckSellPrice: (String) -> Unit,
     onDeleteBook: (String) -> Unit,
+    searchTerm: String,
+    onSearchTermChange: (String) -> Unit,
 ) {
+    val localFocusManager = LocalFocusManager.current
+
+    if (savedBooks.isEmpty()) {
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                modifier = Modifier.fillMaxWidth(),
+                textAlign = TextAlign.Center,
+                text = "No books found...",
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
     LazyColumn() {
+        item {
+            Box(
+                modifier = Modifier.fillMaxWidth()
+                    .padding(8.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                OutlinedTextField(
+                    modifier = Modifier.fillMaxWidth(),
+                    value = searchTerm,
+                    onValueChange = onSearchTermChange,
+                    singleLine = true,
+                    placeholder = { Text("Search...") },
+                    keyboardOptions = KeyboardOptions(
+                        imeAction = ImeAction.Done
+                    ),
+                    keyboardActions = KeyboardActions(
+                        onDone = { localFocusManager.clearFocus() }
+                    )
+                )
+            }
+        }
         items(
             items = savedBooks,
             key = { it.title }
@@ -60,6 +113,8 @@ private fun LibraryScreen(
 fun LibraryScreenPreview() {
     ISBNScannerTheme {
         LibraryScreen(
+            searchTerm = "Title",
+            onSearchTermChange = {},
             onCheckSellPrice = {},
             onDeleteBook = {},
             savedBooks = listOf(
@@ -78,6 +133,20 @@ fun LibraryScreenPreview() {
                     bookImageUrl = ""
                 )
             )
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun LibraryScreenPreviewNoBooks() {
+    ISBNScannerTheme {
+        LibraryScreen(
+            searchTerm = "",
+            onSearchTermChange = {},
+            onCheckSellPrice = {},
+            onDeleteBook = {},
+            savedBooks = emptyList(),
         )
     }
 }
