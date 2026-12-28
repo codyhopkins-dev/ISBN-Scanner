@@ -14,7 +14,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import timber.log.Timber
 
 @HiltViewModel(assistedFactory = BookInfoViewModel.Factory::class)
 class BookInfoViewModel @AssistedInject constructor(
@@ -29,8 +28,8 @@ class BookInfoViewModel @AssistedInject constructor(
         fun create(isbn: String): BookInfoViewModel
     }
 
-    private val _uiState = MutableStateFlow<BookInfoUiState>(BookInfoUiState.Loading)
-    val uiState: StateFlow<BookInfoUiState> = _uiState.asStateFlow()
+    private val _bookInfoUiState = MutableStateFlow<BookInfoUiState>(BookInfoUiState.Loading)
+    val bookInfoUiState: StateFlow<BookInfoUiState> = _bookInfoUiState.asStateFlow()
 
     private val _price = MutableStateFlow<EbayUiState>(EbayUiState.Loading)
     val price: StateFlow<EbayUiState> = _price.asStateFlow()
@@ -49,28 +48,20 @@ class BookInfoViewModel @AssistedInject constructor(
 
     fun getBookInfo() {
         viewModelScope.launch {
-            _uiState.value = bookRepository.getBookInfoByIsbn(isbn).fold(
+            _bookInfoUiState.value = bookRepository.getBookInfoByIsbn(isbn).fold(
                 onSuccess = { BookInfoUiState.Success(it) },
                 onFailure = { BookInfoUiState.Error(it) }
             )
-            Timber.i("${_uiState.value}")
         }
 
         viewModelScope.launch {
          // _price.value = bookRepository.getPriceOfByIsbn(isbn)
             _price.value = EbayUiState.Success("5.55")
-            Timber.i("Price for book: ${_price.value}")
-        }
-
-        viewModelScope.launch {
-            bookInLibrary.collect {
-                Timber.i("Book in library: $it")
-            }
         }
     }
 
     fun saveOrRemoveBookInLibrary() {
-        val bookState = _uiState.value
+        val bookState = _bookInfoUiState.value
         if (bookState !is BookInfoUiState.Success) return
 
         val currentBookInLibrary = bookInLibrary.value

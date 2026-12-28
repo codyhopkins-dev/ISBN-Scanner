@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import java.util.Locale
 import javax.inject.Inject
 
 class BookRepositoryImpl @Inject constructor(
@@ -44,7 +45,7 @@ class BookRepositoryImpl @Inject constructor(
                     size % 2 == 0 -> (prices[size / 2 - 1] + prices[size / 2]) / 2.0
                     else -> prices[size / 2]
                 }
-                EbayUiState.Success(String.format("%.2f", medianPrice))
+                EbayUiState.Success(String.format(Locale.US, "%.2f", medianPrice))
             } catch (e: Exception) {
                 EbayUiState.Error(e)
             }

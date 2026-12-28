@@ -24,11 +24,11 @@ fun BookInfoScreen(
         }
     ),
 ) {
-    val uiState = viewModel.uiState.collectAsStateWithLifecycle().value
+    val bookInfoUiState = viewModel.bookInfoUiState.collectAsStateWithLifecycle().value
     val price = viewModel.price.collectAsStateWithLifecycle().value
     val bookInLibrary = viewModel.bookInLibrary.collectAsStateWithLifecycle().value
 
-    when(uiState) {
+    when(bookInfoUiState) {
         is BookInfoUiState.Loading -> {
             Box(
                 modifier = Modifier.fillMaxSize(),
@@ -42,11 +42,11 @@ fun BookInfoScreen(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
             ) {
-                Text("Error loading book information: ${uiState.e.message}")
+                Text("Error loading book information: ${bookInfoUiState.e.message}")
             }
         }
         is BookInfoUiState.Success -> {
-            val book = uiState.book
+            val book = bookInfoUiState.book
             val price = when (price) {
                 is EbayUiState.Success -> "$${price.price}"
                 is EbayUiState.Error -> "Not available"
