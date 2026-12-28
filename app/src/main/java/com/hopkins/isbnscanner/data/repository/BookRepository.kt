@@ -27,13 +27,15 @@ interface BookRepository {
      *
      * @param book The [BookInfo] object containing the details of the book to persist.
      */
-    suspend fun saveBookToLibrary(book: BookInfo)
+    suspend fun saveBookToLibrary(book: BookInfo): Result<Unit>
+
     /**
      * Removes a book from the local library database.
      *
      * @param book The [BookEntity] representing the book to be removed.
      */
-    suspend fun removeBookFromLibrary(book: BookEntity)
+    suspend fun removeBookFromLibrary(book: BookEntity): Result<Unit>
+
     /**
      * Retrieves a book from the local library database as a [Flow] based on its [isbn].
      *

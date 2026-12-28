@@ -51,37 +51,27 @@ class BookRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun saveBookToLibrary(book: BookInfo) {
-        withContext(Dispatchers.IO) {
-            try {
+    override suspend fun saveBookToLibrary(book: BookInfo) = runCatching {
+        val rawIsbn = book.isbn13 ?: throw IllegalArgumentException("Book ISBN-13 is required")
+        val bookEntity = BookEntity(
+            bookIsbn = rawIsbn.normalizeIsbn(),
+            title = book.title,
+            bookImageUrl = book.bookImageUrl.toString()
+        )
+        val authors: List<AuthorEntity> = book.authors?.map { AuthorEntity(name = it) }
+            ?: emptyList()
 
-                val bookEntity = BookEntity(
-                    bookIsbn = book.isbn13!!.normalizeIsbn(),
-                    title = book.title,
-                    bookImageUrl = book.bookImageUrl.toString()
-                )
-                val authors: List<AuthorEntity> = book.authors?.map { AuthorEntity(name = it) }
-                    ?: emptyList()
-
-                bookDao.insertBookWithAuthors(
-                    book = bookEntity,
-                    authors = authors
-                )
-                Timber.i("Saved ${book.title} to library")
-            } catch (e: Exception) {
-                Timber.e("Error saving book: ${e.message}")
-            }
-        }
+        bookDao.insertBookWithAuthors(
+            book = bookEntity,
+            authors = authors
+        )
+        Timber.i("Saved ${book.title} to library")
     }
 
-    override suspend fun removeBookFromLibrary(book: BookEntity) {
-        withContext(Dispatchers.IO) {
-            try {
-                bookDao.deleteBookWithAuthors(book)
-            } catch (e: Exception) {
-                Timber.e("Error removing book from library: ${e.message}")
-            }
-        }
+
+    override suspend fun removeBookFromLibrary(book: BookEntity) = runCatching {
+        bookDao.deleteBookWithAuthors(book)
+        Timber.i("Removed ${book.title} from library")
     }
 
     override fun getBookByIsbn(isbn: String): Flow<BookEntity?> = bookDao.getBookByIsbn(isbn)
@@ -105,11 +95,11 @@ class BookRepositoryFake(
         return EbayUiState.Success("5.55")
     }
 
-    override suspend fun saveBookToLibrary(book: BookInfo) {
+    override suspend fun saveBookToLibrary(book: BookInfo) = runCatching {
 
     }
 
-    override suspend fun removeBookFromLibrary(book: BookEntity) {
+    override suspend fun removeBookFromLibrary(book: BookEntity) = runCatching {
         TODO("Not yet implemented")
     }
 
