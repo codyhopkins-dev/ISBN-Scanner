@@ -71,7 +71,7 @@ class BookRepositoryImpl @Inject constructor(
 
 
     override suspend fun removeBookFromLibrary(bookIsbn: String) = runCatching {
-        bookDao.deleteBookWithAuthors(bookIsbn)
+        bookDao.deleteBook(bookIsbn)
         Timber.i("Removed with with isbn ${bookIsbn} from library")
     }
 
