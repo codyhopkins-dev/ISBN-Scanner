@@ -87,38 +87,6 @@ fun Navigation() {
                 }
                 entry<Library> {
                     LibraryScreen()
-                    Text("Library")
-                    Column {
-                        BookCard(
-                            modifier = Modifier.fillMaxWidth()
-                                .padding(16.dp),
-                            isbn13 = "3024283424",
-                            bookImageUrl = "https://covers.openlibrary.org/b/isbn/9780590353403-L.jpg",
-                            bookTitle = "Harry Potter",
-                            onCheckSellPriceClick = {},
-                            onDeleteClick = {},
-                            isbn10 = "1234567891",
-                            isBookOffer = false,
-                            isInLibrary = true,
-                            price = "$7.23",
-                            onAddToLibraryClick = {},
-                        )
-
-                        BookCard(
-                            modifier = Modifier.fillMaxWidth()
-                                .padding(16.dp),
-                            isbn13 = "3024283424",
-                            bookImageUrl = "https://covers.openlibrary.org/b/isbn/9780590353403-L.jpg",
-                            bookTitle = "Harry Potter ajdawlkdjn alwkdjn akjwdn akwdn ka awnd akjwd",
-                            onCheckSellPriceClick = {},
-                            onDeleteClick = {},
-                            isbn10 = "1234567891",
-                            isBookOffer = true,
-                            isInLibrary = true,
-                            price = "$7.23",
-                            onAddToLibraryClick = {},
-                        )
-                    }
                 }
             }
         )

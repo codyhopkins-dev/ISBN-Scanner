@@ -10,6 +10,7 @@ import com.hopkins.isbnscanner.network.BooksApiService
 import com.hopkins.isbnscanner.network.EbayApiService
 import com.hopkins.isbnscanner.ui.bookinfo.BookInfoUiState
 import com.hopkins.isbnscanner.ui.bookinfo.EbayUiState
+import com.hopkins.isbnscanner.util.normalizeIsbn
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -61,8 +62,9 @@ class BookRepositoryImpl @Inject constructor(
     override suspend fun saveBookToLibrary(book: BookInfo) {
         withContext(Dispatchers.IO) {
             try {
+
                 val bookEntity = BookEntity(
-                    bookIsbn = book.isbn13!!,
+                    bookIsbn = book.isbn13!!.normalizeIsbn(),
                     title = book.title,
                     bookImageUrl = book.bookImageUrl.toString()
                 )
@@ -73,6 +75,7 @@ class BookRepositoryImpl @Inject constructor(
                     book = bookEntity,
                     authors = authors
                 )
+                Timber.i("Saved ${book.title} to library")
             } catch (e: Exception) {
                 Timber.e("Error saving book: ${e.message}")
             }

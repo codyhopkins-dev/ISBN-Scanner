@@ -44,6 +44,7 @@ class BookInfoViewModel @AssistedInject constructor(
             )
 
     init {
+        Timber.i("ISBN received by ViewModel: $isbn")
         getBookInfo()
     }
 
@@ -71,7 +72,7 @@ class BookInfoViewModel @AssistedInject constructor(
         if (bookState !is BookInfoUiState.Success) return
 
         val currentBookInLibrary = bookInLibrary.value
-
+        Timber.i("Current book in library: $currentBookInLibrary")
         viewModelScope.launch {
             currentBookInLibrary?.let {
                 bookRepository.removeBookFromLibrary(currentBookInLibrary)
