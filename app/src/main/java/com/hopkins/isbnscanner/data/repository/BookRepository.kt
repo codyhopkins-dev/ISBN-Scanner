@@ -5,15 +5,16 @@ import com.hopkins.isbnscanner.domain.BookInfo
 import com.hopkins.isbnscanner.ui.bookinfo.BookInfoUiState
 import com.hopkins.isbnscanner.ui.bookinfo.EbayUiState
 import kotlinx.coroutines.flow.Flow
+import kotlin.Result
 
 interface BookRepository {
     /**
      * Retrieves detailed information for a book identified by its International Standard Book Number (ISBN).
      *
      * @param isbn The ISBN string used to look up the book's metadata.
-     * @return A [BookInfoUiState] representing the current state of the request and the retrieved book details.
+     * @return A [Result<BookInfo>] representing the current state of the request and the retrieved book details.
      */
-    suspend fun getBookInfoByIsbn(isbn: String): BookInfoUiState
+    suspend fun getBookInfoByIsbn(isbn: String): Result<BookInfo>
     /**
      * Fetches the median price for a book from eBay using its [isbn].
      *

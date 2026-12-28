@@ -2,6 +2,7 @@ package com.hopkins.isbnscanner.domain
 
 import com.hopkins.isbnscanner.data.room.entity.BookWithAuthors
 import com.hopkins.isbnscanner.network.OpenLibraryBook
+import com.hopkins.isbnscanner.util.normalizeIsbn
 import timber.log.Timber
 
 data class BookInfo(
@@ -25,7 +26,8 @@ fun OpenLibraryBook.toBookInfo(): BookInfo {
 fun BookWithAuthors.toBookInfo(): BookInfo {
     // should probably store the isbn10 or just remove
     // the property from BookInfo and convert isb10 to isbn13 if needed
-    val isbn13 = this.book.bookIsbn.replace("-", "")
+    val isbn13 = this.book.bookIsbn.normalizeIsbn()
+
     Timber.i("ISBN: $isbn13")
     return BookInfo(
         title = this.book.title,

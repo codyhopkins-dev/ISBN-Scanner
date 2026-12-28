@@ -49,7 +49,10 @@ class BookInfoViewModel @AssistedInject constructor(
 
     fun getBookInfo() {
         viewModelScope.launch {
-            _uiState.value = bookRepository.getBookInfoByIsbn(isbn)
+            _uiState.value = bookRepository.getBookInfoByIsbn(isbn).fold(
+                onSuccess = { BookInfoUiState.Success(it) },
+                onFailure = { BookInfoUiState.Error(it) }
+            )
             Timber.i("${_uiState.value}")
         }
 

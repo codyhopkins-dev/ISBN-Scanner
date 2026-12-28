@@ -22,23 +22,15 @@ class BookRepositoryImpl @Inject constructor(
     private val bookApi: BooksApiService,
     private val ebayApi: EbayApiService,
     private val bookDao: BookDao,
-): BookRepository {
+) : BookRepository {
     override val getBooksFromLibrary: Flow<List<BookInfo>> = bookDao.getBooksWithAuthors()
         .map { list -> list.map { it.toBookInfo() } }
 
-    override suspend fun getBookInfoByIsbn(isbn: String): BookInfoUiState {
-        return withContext(Dispatchers.IO) {
-            try {
-                val result = bookApi.getBook("ISBN:$isbn")
-                val book: BookInfo = result["ISBN:$isbn"]?.toBookInfo()
-                    ?: return@withContext BookInfoUiState.Error(
-                        NoSuchElementException("Book not found for ISBN: $isbn")
-                    )
-                BookInfoUiState.Success(book)
-            } catch (e: Exception) {
-                BookInfoUiState.Error(e)
-            }
-        }
+    override suspend fun getBookInfoByIsbn(isbn: String): Result<BookInfo> = runCatching {
+        val result = bookApi.getBook("ISBN:$isbn")
+        val book: BookInfo = result["ISBN:$isbn"]?.toBookInfo()
+            ?: throw NoSuchElementException("Book not found for ISBN: $isbn")
+        book
     }
 
     override suspend fun getPriceOfByIsbn(isbn: String): EbayUiState {
@@ -95,10 +87,11 @@ class BookRepositoryImpl @Inject constructor(
     override fun getBookByIsbn(isbn: String): Flow<BookEntity?> = bookDao.getBookByIsbn(isbn)
 }
 
-class BookRepositoryFake(override val getBooksFromLibrary: Flow<List<BookInfo>>,
+class BookRepositoryFake(
+    override val getBooksFromLibrary: Flow<List<BookInfo>>,
 ) : BookRepository {
-    override suspend fun getBookInfoByIsbn(isbn: String): BookInfoUiState {
-        return BookInfoUiState.Success(
+    override suspend fun getBookInfoByIsbn(isbn: String): Result<BookInfo> {
+        return Result.success(
             BookInfo(
                 title = "Harry Potter",
                 isbn13 = isbn,
