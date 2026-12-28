@@ -34,7 +34,7 @@ interface BookRepository {
      *
      * @param book The [BookEntity] representing the book to be removed.
      */
-    suspend fun removeBookFromLibrary(book: BookEntity): Result<Unit>
+    suspend fun removeBookFromLibrary(bookIsbn: String): Result<Unit>
 
     /**
      * Retrieves a book from the local library database as a [Flow] based on its [isbn].

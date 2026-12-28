@@ -70,9 +70,9 @@ class BookRepositoryImpl @Inject constructor(
     }
 
 
-    override suspend fun removeBookFromLibrary(book: BookEntity) = runCatching {
-        bookDao.deleteBookWithAuthors(book)
-        Timber.i("Removed ${book.title} from library")
+    override suspend fun removeBookFromLibrary(bookIsbn: String) = runCatching {
+        bookDao.deleteBookWithAuthors(bookIsbn)
+        Timber.i("Removed with with isbn ${bookIsbn} from library")
     }
 
     override fun getBookByIsbn(isbn: String): Flow<BookEntity?> = bookDao.getBookByIsbn(isbn)
@@ -100,7 +100,7 @@ class BookRepositoryFake(
 
     }
 
-    override suspend fun removeBookFromLibrary(book: BookEntity) = runCatching {
+    override suspend fun removeBookFromLibrary(bookIsbn: String) = runCatching {
         TODO("Not yet implemented")
     }
 

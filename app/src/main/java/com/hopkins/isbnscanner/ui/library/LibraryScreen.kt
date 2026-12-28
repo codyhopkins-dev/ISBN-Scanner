@@ -20,16 +20,19 @@ fun LibraryScreen(
     onCheckSellPrice: (String) -> Unit
 ) {
     val savedBooks = viewModel.savedBooks.collectAsStateWithLifecycle().value
-    LibraryScreenContent(
+
+    LibraryScreen(
         savedBooks = savedBooks,
-        onCheckSellPrice = onCheckSellPrice
+        onCheckSellPrice = onCheckSellPrice,
+        onDeleteBook = viewModel::deleteBookFromLibrary
     )
 }
 
 @Composable
-fun LibraryScreenContent(
+private fun LibraryScreen(
     savedBooks: List<BookInfo>,
     onCheckSellPrice: (String) -> Unit,
+    onDeleteBook: (String) -> Unit,
 ) {
     LazyColumn() {
         items(
@@ -45,7 +48,7 @@ fun LibraryScreenContent(
                 bookTitle = book.title,
                 price = "",
                 onCheckSellPriceClick = { onCheckSellPrice(book.isbn13.toString()) },
-                onDeleteClick = {},
+                onDeleteClick = { onDeleteBook(book.isbn13!!) },
                 onAddToLibraryClick = {},
             )
         }
@@ -56,8 +59,9 @@ fun LibraryScreenContent(
 @Composable
 fun LibraryScreenPreview() {
     ISBNScannerTheme {
-        LibraryScreenContent(
+        LibraryScreen(
             onCheckSellPrice = {},
+            onDeleteBook = {},
             savedBooks = listOf(
                 BookInfo(
                     title = "Harry Potter and the Sorcerer's Stone",

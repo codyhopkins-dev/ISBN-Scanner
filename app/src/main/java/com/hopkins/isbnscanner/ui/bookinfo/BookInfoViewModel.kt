@@ -67,7 +67,7 @@ class BookInfoViewModel @AssistedInject constructor(
         val currentBookInLibrary = bookInLibrary.value
         viewModelScope.launch {
             currentBookInLibrary?.let {
-                bookRepository.removeBookFromLibrary(currentBookInLibrary)
+                bookRepository.removeBookFromLibrary(currentBookInLibrary.bookIsbn)
             } ?: bookRepository.saveBookToLibrary(bookState.book)
         }
     }
