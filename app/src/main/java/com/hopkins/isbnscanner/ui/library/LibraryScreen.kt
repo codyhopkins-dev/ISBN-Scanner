@@ -16,15 +16,20 @@ import com.hopkins.isbnscanner.ui.theme.ISBNScannerTheme
 
 @Composable
 fun LibraryScreen(
-    viewModel: LibraryViewModel = hiltViewModel()
+    viewModel: LibraryViewModel = hiltViewModel(),
+    onCheckSellPrice: (String) -> Unit
 ) {
     val savedBooks = viewModel.savedBooks.collectAsStateWithLifecycle().value
-    LibraryScreenContent(savedBooks = savedBooks)
+    LibraryScreenContent(
+        savedBooks = savedBooks,
+        onCheckSellPrice = onCheckSellPrice
+    )
 }
 
 @Composable
 fun LibraryScreenContent(
-    savedBooks: List<BookInfo>
+    savedBooks: List<BookInfo>,
+    onCheckSellPrice: (String) -> Unit,
 ) {
     LazyColumn() {
         items(
@@ -39,7 +44,7 @@ fun LibraryScreenContent(
                 bookImageUrl = book.bookImageUrl ?: "",
                 bookTitle = book.title,
                 price = "",
-                onCheckSellPriceClick = {},
+                onCheckSellPriceClick = { onCheckSellPrice(book.isbn13.toString()) },
                 onDeleteClick = {},
                 onAddToLibraryClick = {},
             )
@@ -52,6 +57,7 @@ fun LibraryScreenContent(
 fun LibraryScreenPreview() {
     ISBNScannerTheme {
         LibraryScreenContent(
+            onCheckSellPrice = {},
             savedBooks = listOf(
                 BookInfo(
                     title = "Harry Potter and the Sorcerer's Stone",

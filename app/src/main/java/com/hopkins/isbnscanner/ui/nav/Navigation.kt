@@ -105,7 +105,11 @@ fun Navigation() {
                     )
                 }
                 entry<Library> {
-                    LibraryScreen()
+                    LibraryScreen(
+                        onCheckSellPrice = { isbn ->
+                            backStack.add(BookInfo(isbn))
+                        }
+                    )
                 }
             }
         )
