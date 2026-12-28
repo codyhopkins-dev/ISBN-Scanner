@@ -4,10 +4,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -21,6 +23,7 @@ import com.hopkins.isbnscanner.ui.bookinfo.BookInfoScreen
 import com.hopkins.isbnscanner.ui.components.BookCard
 import com.hopkins.isbnscanner.ui.scan.HomeScreen
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import com.hopkins.isbnscanner.R
 import com.hopkins.isbnscanner.ui.library.LibraryScreen
 
 @Composable
@@ -29,6 +32,22 @@ fun Navigation() {
     val currentItem = backStack.lastOrNull()
 
     Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(currentItem.toString())
+                },
+                navigationIcon = {
+                    if (currentItem !in bottomBarItems.map { it.key })
+                    IconButton(onClick = { backStack.removeLastOrNull() } ) {
+                        Icon(
+                            painter = painterResource(R.drawable.back),
+                            contentDescription = "Go Back",
+                        )
+                    }
+                }
+            )
+        },
         bottomBar = {
             if (currentItem in bottomBarItems.map { it.key }) {
                 NavigationBar {

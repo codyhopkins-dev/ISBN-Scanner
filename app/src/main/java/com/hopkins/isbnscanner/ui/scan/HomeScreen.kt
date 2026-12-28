@@ -112,7 +112,7 @@ private fun Scanner(
                     modifier = Modifier.fillMaxSize(),
                     onValueScanned = onValueScanned,
                 )
-                ScannerOutline(
+                ScannerFrame(
                     modifier = Modifier.fillMaxSize()
                 )
             }

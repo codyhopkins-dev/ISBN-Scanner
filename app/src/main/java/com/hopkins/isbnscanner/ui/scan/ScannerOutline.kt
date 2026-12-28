@@ -5,93 +5,97 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun ScannerOutline(
+fun ScannerFrame(
     modifier: Modifier = Modifier,
 ) {
-    Canvas(
-        modifier = modifier
-    ) {
-        val canvasWidth = size.width
-        val canvasHeight = size.height
+    Canvas(modifier = modifier) {
+        val frameWidth = size.width * 0.80f
+        val frameHeight = size.height * 0.35f
 
-        val lineY = canvasHeight * 0.15f
-        val lineX = canvasWidth * 0.15f
+        val left = (size.width - frameWidth) / 2f
+        val top = (size.height - frameHeight) / 2f
+        val right = left + frameWidth
+        val bottom = top + frameHeight
 
-        drawLine(
-            start = Offset(x = lineX, y = lineY),
-            end = Offset(x = lineX, y = canvasHeight * 0.25f),
-            color = Color.Black,
-            strokeWidth = 25f
+        val strokeWidth = 4.dp.toPx()
+        val cornerLength = 28.dp.toPx()
+        val cornerRadius = 12.dp.toPx()
+
+        drawRoundRect(
+            color = Color.Gray.copy(alpha = 0.3f),
+            topLeft = Offset(left, top),
+            size = Size(frameWidth, frameHeight),
+            cornerRadius = CornerRadius(cornerRadius)
         )
 
-        drawLine(
-            start = Offset(x = lineX, y = lineY),
-            end = Offset(x = canvasWidth * 0.30f, y = lineY),
-            color = Color.Black,
-            strokeWidth = 25f
-        )
+        val path = Path().apply {
+            // Top-left corner
+            moveTo(left, top + cornerLength)
+            lineTo(left, top + cornerRadius)
+            quadraticBezierTo(
+                left, top,
+                left + cornerRadius, top
+            )
+            lineTo(left + cornerLength, top)
 
-        drawLine(
-            start = Offset(x = canvasWidth * .85f, y = lineY),
-            end = Offset(x = canvasWidth * .85f, y = canvasHeight * 0.25f),
-            color = Color.Black,
-            strokeWidth = 25f
-        )
+            // Top-right corner
+            moveTo(right - cornerLength, top)
+            lineTo(right - cornerRadius, top)
+            quadraticBezierTo(
+                right, top,
+                right, top + cornerRadius
+            )
+            lineTo(right, top + cornerLength)
 
-        drawLine(
-            start = Offset(x = canvasWidth * .85f, y = lineY),
-            end = Offset(x = canvasWidth * 0.70f, y = lineY ),
-            color = Color.Black,
-            strokeWidth = 25f
-        )
+            // Bottom-left corner
+            moveTo(left, bottom - cornerLength)
+            lineTo(left, bottom - cornerRadius)
+            quadraticBezierTo(
+                left, bottom,
+                left + cornerRadius, bottom
+            )
+            lineTo(left + cornerLength, bottom)
 
-        drawLine(
-            start = Offset(x = lineX, y = canvasHeight * .85f),
-            end = Offset(x = lineX, y = canvasHeight * 0.75f),
-            color = Color.Black,
-            strokeWidth = 25f
-        )
+            // Bottom-right corner
+            moveTo(right - cornerLength, bottom)
+            lineTo(right - cornerRadius, bottom)
+            quadraticBezierTo(
+                right, bottom,
+                right, bottom - cornerRadius
+            )
+            lineTo(right, bottom - cornerLength)
+        }
 
-        drawLine(
-            start = Offset(x = lineX, y = canvasHeight * .85f),
-            end = Offset(x = canvasWidth * 0.30f, y = canvasHeight * .85f),
+        drawPath(
+            path = path,
             color = Color.Black,
-            strokeWidth = 25f
-        )
-
-        drawLine(
-            start = Offset(x = canvasWidth * .85f, y = canvasHeight * .85f),
-            end = Offset(x = canvasWidth * .85f, y = canvasHeight * 0.75f),
-            color = Color.Black,
-            strokeWidth = 25f
-        )
-
-        drawLine(
-            start = Offset(x = canvasWidth * .85f, y = canvasHeight * .85f),
-            end = Offset(x = canvasWidth * 0.70f, y = canvasHeight * .85f),
-            color = Color.Black,
-            strokeWidth = 25f
-        )
-
-        drawRect(
-            color = Color.Gray.copy(.3f),
-            topLeft = Offset(x = lineX, y = lineY),
-            size = size / 1.43f
+            style = Stroke(
+                width = strokeWidth,
+                cap = StrokeCap.Round,
+                join = StrokeJoin.Round
+            )
         )
     }
 }
 
 @Preview(showBackground = true)
 @Composable
-fun ScannerOutlinePreview() {
-    ScannerOutline(
-        modifier = Modifier.fillMaxWidth()
+fun ScannerFramePreview() {
+    ScannerFrame(
+        modifier = Modifier
+            .fillMaxWidth()
             .size(400.dp)
     )
 }
