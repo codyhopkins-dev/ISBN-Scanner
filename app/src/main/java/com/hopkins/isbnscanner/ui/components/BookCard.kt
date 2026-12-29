@@ -97,15 +97,12 @@ fun BookCard(
                     textType = "ISBN 10:",
                     textValue = isbn10,
                 )
-                price?.isBlank()?.let {
-                    if (!it) {
-                        BookRow(
-                            modifier = Modifier.fillMaxWidth(),
-                            textType = "Ebay price:",
-                            textValue = price,
-                        )
-                    }
-                }
+                BookRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    textType = "Ebay price:",
+                    textValue = price ?: "",
+                )
+
                 Spacer(modifier = Modifier.height(8.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -145,20 +142,23 @@ fun BookRow(
     textType: String,
     textValue: String,
 ) {
-    Row(modifier = modifier) {
-        Text(
-            text = textType,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Spacer(modifier = Modifier.weight(1f))
-        Text(
-            text = textValue,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+    if (!textValue.isBlank()) {
+        Row(modifier = modifier) {
+            Text(
+                text = textType,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(modifier = Modifier.weight(1f))
+            Text(
+                text = textValue,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
+
 @Preview(showBackground = true)
 @Composable
 fun BookCardPreview() {
