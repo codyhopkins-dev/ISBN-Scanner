@@ -100,6 +100,7 @@ private fun LibraryScreen(
                 bookImageUrl = book.bookImageUrl ?: "",
                 bookTitle = book.title,
                 price = "",
+                authors = book.authors ?: emptyList(),
                 onCheckSellPriceClick = { onCheckSellPrice(book.isbn13.toString()) },
                 onDeleteClick = { onDeleteBook(book.isbn13!!) },
                 onAddToLibraryClick = {},

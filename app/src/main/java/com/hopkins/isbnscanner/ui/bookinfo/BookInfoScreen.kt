@@ -62,6 +62,7 @@ fun BookInfoScreen(
                 isBookOffer = true,
                 isInLibrary = bookInLibrary != null,
                 price = price,
+                authors = book.authors ?: emptyList(),
                 onCheckSellPriceClick = {},
                 onDeleteClick = {},
                 onAddToLibraryClick = viewModel::saveOrRemoveBookInLibrary,

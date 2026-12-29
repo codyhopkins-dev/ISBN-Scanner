@@ -37,6 +37,7 @@ fun BookCard(
     isBookOffer: Boolean = false,
     isInLibrary: Boolean = false,
     price: String? = null,
+    authors: List<String> = emptyList(),
     onCheckSellPriceClick: () -> Unit,
     onDeleteClick: () -> Unit,
     onAddToLibraryClick: () -> Unit = {},
@@ -83,6 +84,11 @@ fun BookCard(
                 )
                 BookRow(
                     modifier = Modifier.fillMaxWidth(),
+                    textType = "Author(s):",
+                    textValue = authors.joinToString()
+                )
+                BookRow(
+                    modifier = Modifier.fillMaxWidth(),
                     textType = "ISBN 13:",
                     textValue = isbn13,
                 )
@@ -91,11 +97,15 @@ fun BookCard(
                     textType = "ISBN 10:",
                     textValue = isbn10,
                 )
-                BookRow(
-                    modifier = Modifier.fillMaxWidth(),
-                    textType = "Ebay price:",
-                    textValue = price ?: "",
-                )
+                price?.isBlank()?.let {
+                    if (!it) {
+                        BookRow(
+                            modifier = Modifier.fillMaxWidth(),
+                            textType = "Ebay price:",
+                            textValue = price,
+                        )
+                    }
+                }
                 Spacer(modifier = Modifier.height(8.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -145,7 +155,7 @@ fun BookRow(
         Text(
             text = textValue,
             style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }
@@ -181,6 +191,7 @@ fun BookCardDarkPreview() {
             isbn13 = "9780590353403",
             bookImageUrl = "bookUrl.com",
             bookTitle = "Harry Potterdwadk damkwd adaw",
+            authors = listOf("me", "you"),
             onDeleteClick = {},
             onCheckSellPriceClick = {},
             isbn10 = "1234567891"
