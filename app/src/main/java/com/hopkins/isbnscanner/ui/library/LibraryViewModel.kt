@@ -52,7 +52,10 @@ class LibraryViewModel @Inject constructor(
         }
 
         return books.filter { book ->
-            book.title.contains(query, ignoreCase = true)
+            val containsTitle = book.title.contains(query, ignoreCase = true)
+            val containsAuthor = book.authors?.any { it.contains(query, ignoreCase = true) }
+                ?: false
+            containsTitle || containsAuthor
         }
     }
 }
